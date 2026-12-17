@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Life</title>
+<meta name="description" content="Mark study, gym and proper meals every day. Free, no account needed.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1330);--ink:light-dark(#141a3c,#eef0ff);--soft:light-dark(#555c80,#b1b8dd);--rule:light-dark(#c9d0f0,#2f3a70);--blue:light-dark(#2338b5,#2a3fc4);--mark:light-dark(#2338b5,#a9b6ff);--red:light-dark(#c8202f,#ff8a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+button:focus-visible{outline:3px solid #ffb3b8;outline-offset:2px}
+.in{max-width:680px;margin:auto;padding:0 16px}
+h1,h2,p{margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#join{background:#2338b5;color:#fff;min-height:100vh;padding:64px 0}
+#join h1{font-size:64px}
+#join p{margin:12px 0 28px;font-size:18px;max-width:34em}
+#join label{display:block;font-weight:600;margin-bottom:6px}
+#join input{width:100%;min-height:52px;font:inherit;font-size:18px;padding:0 14px;border:2px solid #fff;border-radius:6px;background:#fff;color:#141a3c}
+#join button,#tools button{min-height:50px;border-radius:6px;font-weight:600;padding:0 18px}
+#join button{width:100%;margin-top:12px;border:2px solid #fff;background:#fff;color:#2338b5}
+#join small{display:block;margin-top:18px;font-size:15px}
+#tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#tools button{border:2px solid var(--rule);background:none;color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+<form id="join" hidden><div class="in"><h1>Life</h1>
+<p>Mark three things every day: studied, gym, ate properly. Watch your month fill up.</p>
+<label for="name">Your name</label><input id="name" maxlength="30" autocomplete="given-name" required>
+<button>Start my register</button>
+<small>No account needed. Your name and marks stay in this browser on this device. Nobody else can see them online.</small>
+</div></form>
+<div id="app" hidden>
+<style>
+header{background:var(--blue);color:#fff;padding:24px 0 22px}
+h1{font-size:34px;line-height:1.05;font-weight:800}
+#sub{margin-top:4px;min-height:24px}
+#back{background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;font-weight:600}
+#tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+#tiles button{min-height:124px;border:2px solid #fff;border-radius:6px;background:none;padding:12px 6px;font-weight:600;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+#tiles b{font-size:50px;line-height:1.1;font-weight:800;opacity:.45}
+#tiles [aria-pressed=true]{background:#fff;color:#2338b5}
+#tiles [aria-pressed=true] b{opacity:1}
+header button:disabled{opacity:.6}
+#msg{min-height:24px;margin-top:10px}
+</style>
+<header><div class="in">
+<h1 id="day">Today</h1><p id="sub"></p>
+<button id="back" hidden>Back to today</button>
+<div id="tiles">
+<button id="s" aria-pressed="false"><b>S</b>Studied</button>
+<button id="g" aria-pressed="false"><b>G</b>Gym</button>
+<button id="f" aria-pressed="false"><b>F</b>Ate properly</button>
+</div>
+<button id="d" class="duty" aria-pressed="false">36-hour duty today</button>
+<p id="msg" role="status"></p>
+</div></header>
+<style>
+.duty{width:100%;min-height:50px;margin-top:10px;border:2px solid #fff;border-radius:6px;background:none;font-weight:600}
+.duty[aria-pressed=true]{background:#c8202f}
+#sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:20px;text-align:center}
+#sum b{display:block;font-size:34px;line-height:1.1;font-weight:800}
+#sum span{color:var(--soft);font-size:14px}
+nav{display:flex;align-items:center;justify-content:space-between;border-top:2px solid var(--rule);padding-top:12px}
+nav h2{font-size:21px;font-weight:800}
+nav button{width:48px;height:48px;border:0;background:none;font-size:28px;line-height:1}
+nav button:disabled{opacity:.25}
+#cal,#wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#wk{text-align:center;color:var(--soft);font-size:14px;padding:6px 0}
+#cal{border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+#cal>*{height:62px;border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:none;padding:5px 2px;text-align:center;border-radius:0}
+#cal i{display:block;font-style:normal;font-size:15px;line-height:22px}
+#cal em{font-style:normal;font-weight:800;font-size:14px;color:var(--mark);letter-spacing:.5px}
+#cal .d i{color:var(--red);font-weight:800}
+#cal .d em::before{content:"D";color:var(--red)}
+#cal .sel{box-shadow:inset 0 0 0 3px var(--mark)}
+#cal button:focus-visible{outline-offset:-3px}
+#cal button:disabled{opacity:.4}
+footer{color:var(--soft);padding:14px 0 40px;font-size:15px}
+</style>
+<main class="in">
+<div id="sum"><div><b id="ps">–</b><span>study days</span></div><div><b id="pg">0/3</b><span id="gl">gym this week</span></div><div><b id="pf">–</b><span>proper meals</span></div></div>
+<nav><button id="prev" aria-label="Previous month">‹</button><h2 id="mon"></h2><button id="next" aria-label="Next month">›</button></nav>
+<div id="wk"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+<div id="cal"></div>
+<footer>Tap any past day to fill it in or fix it. Unmarked 36-hour duty days (D) aren’t counted in your percentages.
+<p style="margin-top:12px">Your marks live only in this browser. Clearing browser data erases them, so save a backup now and then, or to move to a new phone.</p>
+<div id="tools"><button id="exp">Save backup</button><button id="imp">Restore backup</button><button id="share">Invite a friend</button><button id="ren">Change name</button></div>
+<input id="file" type="file" accept=".json,application/json" hidden><p id="tm" role="status" style="margin-top:10px"></p></footer>
+</main></div>
+<script>{
+const $=i=>document.getElementById(i),K=['s','g','f','d'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return iso(d)};
+const fmt=(d,o)=>d.toLocaleDateString('en-IN',o);
+let today=iso(new Date()),sel=today,view=today.slice(0,7),store={},want={},ready=false;
+const rec=k=>want[k]||store[k]||{};
+const say=t=>$('msg').textContent=t;
+function draw(){
+  const r=rec(sel),isT=sel===today;
+  $('day').textContent=isT?'Today':fmt(dt(sel),{weekday:'long'});
+  $('sub').textContent=fmt(dt(sel),isT?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'long',year:'numeric'});
+  $('back').hidden=isT;
+  for(const x of K){$(x).setAttribute('aria-pressed',!!r[x]);$(x).disabled=!ready}
+  $('d').textContent=r.d?'Marked as 36-hour duty':'36-hour duty';
+  const all=[...new Set([...Object.keys(store),...Object.keys(want)])].filter(k=>k<=today&&K.some(x=>rec(k)[x])).sort();
+  const pct=x=>{let n=0,p=0;if(all.length)for(let k=all[0];k<=today;k=add(k,1)){const q=rec(k);if(q[x]){n++;p++}else if(!q.d&&k!==today)n++}return n?Math.round(100*p/n)+'%':'–'};
+  $('ps').textContent=pct('s');$('pf').textContent=pct('f');
+  const mo=add(sel,-((dt(sel).getDay()+6)%7));let g=0;for(let i=0;i<7;i++)if(rec(add(mo,i)).g)g++;
+  $('pg').textContent=g+'/3';
+  const cur=today>=mo&&today<=add(mo,6);$('gl').textContent=cur?'gym this week':'gym that week';
+  const a=dt(view+'-01');$('mon').textContent=fmt(a,{month:'long',year:'numeric'});
+  $('next').disabled=view>=today.slice(0,7);
+  const len=new Date(a.getFullYear(),a.getMonth()+1,0).getDate();let h='<span></span>'.repeat((a.getDay()+6)%7);
+  for(let i=1;i<=len;i++){const k=view+'-'+String(i).padStart(2,'0'),q=rec(k);
+    const l=[q.s&&'studied',q.g&&'gym',q.f&&'ate properly',q.d&&'36-hour duty'].filter(Boolean).join(', ')||'no marks';
+    h+=`<button data-k="${k}" class="${q.d?'d ':''}${k===sel?'sel':''}" ${k>today?'disabled':''} aria-label="${fmt(dt(k),{day:'numeric',month:'long'})}: ${l}"><i>${i}</i><em>${(q.s?'S':'')+(q.g?'G':'')+(q.f?'F':'')}</em></button>`}
+  $('cal').innerHTML=h;
+}
+const KEY='life-register-v1';let name='';
+const load=()=>{try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o.name==='string'){name=o.name;store=clean(o.days)}}catch{}};
+const clean=d=>{const n={};for(const k in d||{})if(/^\d{4}-\d\d-\d\d$/.test(k)&&iso(dt(k))===k){n[k]={};for(const x of K)n[k][x]=d[k]?.[x]===true}return n};
+const put=()=>{try{localStorage.setItem(KEY,JSON.stringify({name,days:store}));return true}catch{return false}};
+function save(k){store[k]=want[k];delete want[k];say(put()?'Saved on this device':'This browser is blocking storage, so marks won’t be kept. Try a normal, non-private window.');draw()}
+for(const x of K)$(x).onclick=()=>{if(!ready)return;const r=rec(sel),n={};for(const y of K)n[y]=!!r[y];n[x]=!n[x];want[sel]=n;draw();save(sel)};
+$('cal').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;sel=b.dataset.k;draw();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('back').onclick=()=>{sel=today;view=today.slice(0,7);draw()};
+const step=n=>{const a=dt(view+'-01');a.setMonth(a.getMonth()+n);view=iso(a).slice(0,7);draw()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+const roll=()=>{const t=iso(new Date());if(t!==today){if(sel===today){sel=t;view=t.slice(0,7)}today=t;draw()}};
+setInterval(roll,30000);document.addEventListener('visibilitychange',roll);
+const show=()=>{$('join').hidden=!!name;$('app').hidden=!name;ready=!!name;if(name)say('Hi '+name+'. Tap what you did.');draw()};
+$('join').onsubmit=e=>{e.preventDefault();const v=$('name').value.trim();if(!v)return;name=v;const ok=put();show();scrollTo(0,0);if(!ok)say('This browser is blocking storage, so marks won’t be kept. Try a normal, non-private window.')};
+$('ren').onclick=()=>{$('name').value=name;$('app').hidden=true;$('join').hidden=false;$('name').focus()};
+$('exp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({name,days:store})],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='life-backup-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);$('tm').textContent='Backup file downloaded.'};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text()),d=clean(o.days);if(!Object.keys(d).length)throw 0;store={...store,...d};put();draw();$('tm').textContent='Restored '+Object.keys(d).length+' days.'}catch{$('tm').textContent='That file isn’t a Life backup with any marked days.'}};
+$('share').onclick=async()=>{const url=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:'Life',text:'Mark study, gym and meals every day',url});else{await navigator.clipboard.writeText(url);$('tm').textContent='Link copied.'}}catch(e){if(e.name!=='AbortError')$('tm').textContent=url}};
+addEventListener('storage',e=>{if(e.key===KEY){load();show()}});
+load();show();
+}</script>
+</body></html>
